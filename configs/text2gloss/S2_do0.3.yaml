@@ -1,0 +1,7 @@
+inherit: R1_simple_b32.yaml
+# Stage 2, ONE factor vs T2G-R1-simple-b32-lr5e-4-s285 (stage-1 winner): Dropout 0.2 [A] -> 0.3.
+hypothesis: >-
+  The stage-1 winner overfits: train ppl 4.1 at epoch 13 while dev BLEU-4 gains slow (59M params, 7k pairs).
+  Dropout 0.2 [A] -> 0.3 regularises the model and raises the best dev BLEU-4. Everything else identical to the parent.
+model:
+  dropout: 0.3

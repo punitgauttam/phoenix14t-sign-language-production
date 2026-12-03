@@ -1,0 +1,45 @@
+# SEM (Stoll-Enhanced Model): project-specific symbolic Transformer experiment for PHOENIX14T Text -> Gloss.
+# Method context: architecture informed by Saunders, Camgoz & Bowden (ECCV 2020), Progressive Transformers.
+# Provenance: [A] paper Sec. 3.1/4.2  [B] JoeyNMT semantics of the official repo (ProgressiveTransformersSLP @ ff8b28c)
+#             [B*] official repo Configs/Base.yaml (written for the *pose* model; not confirmed for the symbolic one)
+#             [C] our decision (unspecified anywhere)
+# Standalone (no `inherit`) so no GRU keys leak into the model block.
+hypothesis: >-
+  SEM uses a 2-layer, 8-head, d=256 symbolic Transformer architecture informed by Saunders et al. (ECCV 2020),
+  with Xavier initialization and Adam 1e-3, trained on official simple-protocol PHOENIX14T train glosses. The
+  training annotations match the project's dev/test protocol. Checkpoint selection uses dev BLEU-4 and final
+  test evaluation follows the same tf-nmt-compatible BLEU protocol as the Stoll baseline.
+data:   # identical files to T2G-B1 / R1-simple; project's simple protocol is used for all splits
+  train_src: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.train.de
+  train_tgt: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/official_gloss/phoenix2014T.train.gloss
+  dev_src:   /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.dev.de
+  dev_tgt:   /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.dev.gloss
+  test_src:  /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.test.de
+  test_tgt:  /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.test.gloss
+  src_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.vocab.de
+  tgt_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/official_gloss/phoenix2014T.vocab.gloss
+  src_max_len: 50
+  tgt_max_len: 50
+  source_reverse: false
+model:
+  arch: transformer
+  num_layers: 2        # [A]
+  num_heads: 8         # [A]
+  hidden_size: 256     # [A] "embedding size of 256"
+  ff_size: 1024        # [B*] 4 x hidden (repo config convention)
+  dropout: 0.1         # [C] unspecified; grid {0.0, 0.1, 0.3} on dev (repo pose config 0.0, JoeyNMT layer default 0.1)
+train:
+  lr: 1.0e-3           # [A] Adam, default betas/eps (trainer uses (0.9, 0.999), 1e-8)
+  batch_size: 8        # [B*] repo config
+  epochs: 100          # [C] safety cap; training normally ends via the lr-min rule below
+  max_gradient_norm: 5.0   # [B*] repo clip_grad_norm
+  seed: 285            # [C] project seed (repo uses 27)
+  label_smoothing: 0.0 # [B] JoeyNMT default
+  eval_every_epochs: 1.0   # [C] repo validates every N steps; we validate once per epoch
+  log_every: 200
+  lr_schedule: {type: plateau, factor: 0.7, patience: 7, min_lr: 2.0e-4, stop_below_min_lr: true}  # [B*] repo
+eval:
+  beam_width: 1        # validation decoding greedy ([B] JoeyNMT validates greedily); final beam/alpha tuned on dev only
+  length_penalty_weight: 0.0
+  infer_batch_size: 32
+  final_test: false

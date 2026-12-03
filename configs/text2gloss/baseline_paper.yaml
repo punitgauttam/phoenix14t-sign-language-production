@@ -1,0 +1,43 @@
+# Text2Gloss baseline: Stoll et al. BMVC 2018, Sec. 3.1 + 4.2.
+# Provenance tags:  [A] paper  [B] tf-nmt tf-1.2 / TF1.3 semantics
+#                   [B*] same-lab NSLT fork default (github.com/neccam/nslt), NOT confirmed for Text2Gloss
+#                   [C] engineering decision (no source)
+hypothesis: >-
+  A faithful PyTorch re-implementation of the paper's 4x1000 GRU Luong-attention NMT, trained with
+  the paper's optimiser settings, reaches the reported dev/test BLEU-4 (16.34/15.26) within seed noise
+  under the authors' BLEU/ROUGE implementation.
+data:
+  train_src: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.train.de
+  train_tgt: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.train.gloss
+  dev_src:   /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.dev.de
+  dev_tgt:   /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.dev.gloss
+  test_src:  /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.test.de
+  test_tgt:  /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.test.gloss
+  src_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.vocab.de     # [B*] train-split vocab
+  tgt_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.vocab.gloss
+  src_max_len: 50        # [B] tf-nmt default (no train sentence exceeds 53 tokens; 3 truncated)
+  tgt_max_len: 50        # [B]
+  source_reverse: false  # [B] default; NSLT command line used true for Sign2Text -> ablation
+model:
+  num_units: 1000        # [A]
+  num_layers: 4          # [A]
+  dropout: 0.2           # [A] (input dropout per layer, [B] DropoutWrapper)
+  residual: false        # [B] default; NSLT command line used true -> ablation
+  cell_type: tf          # [A] GRU, [B] TF GRUCell formulation
+  attention: luong       # [A]
+  attention_tanh: false  # [B] TF1.3 AttentionWrapper (no activation)
+  init_op: glorot_normal # [B*]
+train:
+  lr: 1.0e-5             # [A]
+  epochs: 30             # [A]
+  batch_size: 1          # [B*] NSLT default; with lr 1e-5 and 30 epochs this gives 212,880 updates
+  max_gradient_norm: 5.0 # [B]
+  seed: 285              # [B*]
+  label_smoothing: 0.0   # [A] plain cross-entropy
+  eval_every_epochs: 1.0 # [C] tf-nmt evaluates on a step schedule; we evaluate every epoch
+  log_every: 1000
+eval:
+  beam_width: 3          # [B*] paper: "beam search", width unspecified
+  length_penalty_weight: 0.0  # [B]
+  infer_batch_size: 32   # [B] affects max decode length = round(2 * batch max src len)
+  final_test: false      # test decoded separately, only for the final selected model

@@ -1,0 +1,16 @@
+inherit: B1_official_train_gloss.yaml
+# Stage-1 optimisation regime (NOT the paper protocol). Parent: T2G-B1 (official simple train targets).
+# Changes vs B1 = ONE factor, the optimisation regime: batch 1 -> 32, lr from the R1 grid, up to 60 epochs
+# with early stopping (selection is still best dev BLEU-4; early stop only saves GPU time).
+# Architecture, data, decoding, metric and seed identical to B1.
+hypothesis: >-
+  B0/B1 are optimisation-limited: at batch 1 / Adam 1e-5 train ppl is still falling linearly after 30
+  epochs (101 -> 17.6), every step is clipped (raw grad norm 60-450 vs clip 5) and dev hypotheses are
+  degenerate repetitions. Mini-batch 32 with a larger Adam step reaches a much lower train loss in far
+  fewer GPU-hours and raises dev BLEU-4 substantially.
+train:
+  batch_size: 32
+  lr: 5.0e-4
+  epochs: 60
+  early_stop_patience: 10
+  log_every: 100

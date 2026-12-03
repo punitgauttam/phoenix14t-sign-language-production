@@ -1,0 +1,12 @@
+inherit: baseline_paper.yaml
+# Same optimisation regime as R1_simple_b32.yaml but on the B0 (NSLT = complex-annotation) train targets,
+# so the annotation factor (complex vs simple train glosses) is measured at a non-degenerate optimum.
+hypothesis: >-
+  Complex train targets (16% __ON__/__OFF__/loc-/cl-/__PU__ tokens, mean length 9.55 vs 7.2 in the
+  simple-protocol dev/test references) cost dev BLEU-4 relative to simple targets, once optimisation is fixed.
+train:
+  batch_size: 32
+  lr: 5.0e-4
+  epochs: 60
+  early_stop_patience: 10
+  log_every: 100

@@ -1,0 +1,8 @@
+inherit: R1_simple_b32.yaml
+# Stage 2b, ONE factor vs T2G-R1-simple-b32-lr5e-4-s285: 4 -> 2 layers (encoder and decoder), 1000 units.
+# Deviation from the paper's [A] 4x1000 architecture -> reported as an extension, not the paper model.
+hypothesis: >-
+  With 7k training pairs the 59M-parameter 4x1000 model overfits after epoch 17. A 2-layer model has less
+  capacity to memorise and generalises better.
+model:
+  num_layers: 2

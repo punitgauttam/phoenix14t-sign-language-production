@@ -1,0 +1,27 @@
+# Conda env for the modern PyTorch re-implementation. Created at:
+#   /scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp
+# Use scripts/install_env.sh (installs the large CUDA wheels one by one; see docs/KNOWN_ISSUES.md).
+name: slp
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.7.1+cu128
+      - torchvision==0.22.1+cu128
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - pandas==3.1.2
+      - matplotlib==3.11.2
+      - PyYAML==6.0.4
+      - tqdm==4.70.1
+      - pytest==9.2.0
+      - opencv-python-headless==5.1.0.95
+      - scikit-image==0.26.0
+      - imageio==2.38.2
+      - imageio-ffmpeg==0.8.2
+      - lpips==0.1.4
+      - sacrebleu==2.6.0
+      - rouge-score==0.1.2
+      - pymupdf==2.2

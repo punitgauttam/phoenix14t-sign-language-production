@@ -1,0 +1,8 @@
+inherit: baseline_paper.yaml
+# Improvement experiment (NOT the paper protocol). Single change vs T2G-B0: Adam lr 1e-5 [A] -> 1e-4 [C].
+hypothesis: >-
+  With batch size 1 and lr 1e-5, B0 is strongly underfit after 7 epochs (train ppl ~52, dev hypotheses
+  repeat one gloss, dev BLEU-4 1.7-3.3). A 10x larger step size reaches a better optimum within the
+  paper's 30-epoch budget and raises dev BLEU-4. Everything else identical to B0. Selection on dev only.
+train:
+  lr: 1.0e-4             # [C] improvement; paper value 1e-5
