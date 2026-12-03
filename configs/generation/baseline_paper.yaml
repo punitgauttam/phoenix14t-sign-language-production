@@ -1,0 +1,27 @@
+# Pose-conditioned generation network, Stoll et al. Sec. 3.3 / 4.3.
+# [A] paper  [C] engineering decision.  DATA DEVIATION: PHOENIX14T frames instead of SMILE (restricted).
+hypothesis: >-
+  The Figure-2 encoder/generator with the paper's losses (L_ga + L_pix) and schedule produces frames of the
+  fine-tuning signer whose pose follows the conditioning skeleton (measurable by OpenPose re-detection) and
+  whose appearance matches the signer (SSIM/LPIPS vs GT on held-out dev frames).
+data:
+  cache: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/frame_cache128_s4   # [C] stride-4 train frames
+  finetune_signer: auto      # [C] signer with the most training frames ("one signer" [A])
+model:
+  use_skips: true            # [A]
+  fc1: 8192                  # [A] Fig. 2
+  heatmap_radius: 3.0        # [C]
+train:
+  seed: 0                    # [C]
+  batch_size: 16             # [C]
+  lr: 2.0e-4                 # [A]
+  lr_drop_at: 20000          # [A]
+  lr_drop_factor: 0.1        # [A] 2e-4 -> 2e-5
+  betas: [0.5, 0.999]        # [C] DCGAN
+  iters_multi: 90000         # [A]
+  iters_finetune: 10000      # [A]
+  lambda_pix: 1.0            # [A] L_gen = L_ga + L_pix
+  workers: 4
+  log_every: 200
+  sample_every: 5000
+  ckpt_every: 2500

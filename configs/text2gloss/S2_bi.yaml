@@ -1,0 +1,8 @@
+inherit: R1_simple_b32.yaml
+# Stage 2b, ONE factor vs T2G-R1-simple-b32-lr5e-4-s285: uni-directional encoder -> tf-nmt "bi" encoder
+# (2 forward + 2 backward GRU layers of 1000, memory 2000-d; decoder unchanged 4x1000). [B] tf-nmt option.
+hypothesis: >-
+  A bidirectional encoder gives every source position right-context, which matters for German->DGS reordering
+  (e.g. verbs and locations move); it raises dev BLEU-4 at equal depth.
+model:
+  encoder_type: bi

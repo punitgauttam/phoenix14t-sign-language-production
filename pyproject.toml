@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slp"
+version = "0.1.0"
+description = "Reproduction of Stoll et al. (BMVC 2018): Sign Language Production using NMT and GANs"
+requires-python = ">=3.10"
+dependencies = [
+  "torch==2.7.1", "torchvision==0.22.1", "numpy", "scipy", "pyyaml", "tqdm",
+  "matplotlib", "opencv-python-headless", "scikit-image", "imageio", "imageio-ffmpeg",
+]
+
+[project.optional-dependencies]
+eval = ["lpips", "sacrebleu", "rouge-score"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

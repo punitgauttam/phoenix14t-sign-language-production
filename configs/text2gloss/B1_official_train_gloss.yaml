@@ -1,0 +1,11 @@
+inherit: baseline_paper.yaml
+# Single change vs T2G-B0: training targets = official PHOENIX-2014-T train annotation (simple protocol)
+# instead of the NSLT train.gloss file (= train-complex-annotation, verified 7096/7096 lines).
+hypothesis: >-
+  The NSLT train.gloss file is the *complex* annotation (17% of tokens are __ON__/__OFF__/loc-/cl-/__PU__/...,
+  mean length 9.55) while dev/test references follow the simple protocol (mean length 7.2, such tokens ~0.6%).
+  Training on the official simple-protocol train annotation removes this train/test target mismatch and raises
+  dev BLEU-4 (precision and brevity both closer to the references). Everything else identical to B0.
+data:
+  train_tgt: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/official_gloss/phoenix2014T.train.gloss
+  tgt_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/official_gloss/phoenix2014T.vocab.gloss

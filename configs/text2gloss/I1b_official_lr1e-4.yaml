@@ -1,0 +1,7 @@
+inherit: B1_official_train_gloss.yaml
+# Improvement experiment. Single change vs T2G-B1: Adam lr 1e-5 [A] -> 1e-4 [C].
+hypothesis: >-
+  Same as I1 (lr 1e-5 underfits with batch 1) but measured on top of B1 (official simple train gloss),
+  so the lr effect can be checked on both target variants. Everything else identical to B1.
+train:
+  lr: 1.0e-4             # [C] improvement; paper value 1e-5

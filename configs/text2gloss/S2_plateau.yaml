@@ -1,0 +1,10 @@
+inherit: R1_simple_b32.yaml
+# Stage 2b, ONE factor vs T2G-R1-simple-b32-lr5e-4-s285: constant lr -> plateau decay on dev BLEU-4
+# (x0.5 after every 3 evaluations without improvement, floor 1e-5). Early-stop patience 12 so that at least
+# three decays can happen before stopping.
+hypothesis: >-
+  The stage-1 winner peaks at epoch 17 and then degrades while train ppl keeps falling. Halving the lr when dev
+  BLEU-4 stalls refines the model near its best point instead of overfitting at a constant 5e-4.
+train:
+  lr_schedule: {type: plateau, factor: 0.5, patience: 3, min_lr: 1.0e-5}
+  early_stop_patience: 12
