@@ -42,40 +42,26 @@ Paper Text2Gloss (Table 1): dev BLEU-4 16.34, test BLEU-4 15.26.
 
 ## Running the Web Interface
 
-The Streamlit research prototype accepts **English** typed or dictated input. It uses the open-source Argos Translate English→German package locally, then passes only German text to the unchanged SEM-1 best-development checkpoint. SEM-1 itself remains German-only and predicts DGS gloss labels; it does not create sign videos or animation. Translation errors may affect downstream gloss predictions.
+The Streamlit research prototype performs **German text-to-DGS-gloss prediction**. SEM-1 expects German input, which the interface passes directly to the unchanged best-development checkpoint. It predicts DGS gloss labels and does not create sign videos or animation.
 
-Install the UI and local translation runtime into the same Python environment that contains this project and PyTorch:
+Use the existing HPC environment configured for this project. Its Python environment is `/scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp`:
 
 ```bash
 source /scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp/bin/activate
 python -m pip install -r requirements-ui.txt
 ```
 
-The Argos en→de package is a separate, roughly 150 MB download. Install it once on a machine with internet access; it is stored under the project scratch directory by default and translation then runs locally without a paid API or runtime translation service:
-
-```bash
-python scripts/install_en_de_translation.py
-```
-
-Set `ARGOS_PACKAGES_DIR` to choose another model directory. The UI reports a clear error if the runtime or translation package is missing.
-
 The default checkpoint is read from the project's `SCRATCH_ROOT` convention: `$SLP_SCRATCH/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/best.pt`, falling back to the project-defined scratch root. To use a different compatible SEM-1 checkpoint, set `SEM1_CHECKPOINT`. `SEM1_CONFIG` can override the YAML config location; the SEM-1 model overrides are applied by the UI so the selected architecture matches the trained checkpoint. The selected SEM-1 run has dev BLEU-4 19.6495 and final test BLEU-4 17.3443.
 
-Launch locally with:
-
-```bash
-streamlit run app.py
-```
-
-Enter or dictate an English sentence, review/edit the recognized text, then choose **Translate and generate gloss**. The interface displays the original English input, German translation, and predicted gloss separately. The German sentence is lowercased and punctuation separated to match the SEM-1 vocabulary. It uses the existing tokenizer and vocabulary, rejects translations over 50 tokens instead of truncating them, and runs the existing autoregressive beam-search decoder. The default decoding is beam width 3 and length penalty 1.0. Advanced decoding controls are available in the sidebar. Model weights are cached in the Streamlit process; CUDA is used when available, otherwise inference runs on CPU.
-
-The microphone uses the browser's Web Speech Recognition API with locale `en-US`; browser support and microphone permission vary. The app itself does not upload or save microphone recordings, but browser recognition may use the browser vendor's speech service. Browser speech synthesis reads only the original English input sentence with an English voice. Translated German and predicted gloss are never sent to speech synthesis. Playback requires browser support and an available English system/browser voice.
-
-For an HPC session, bind the app only to localhost:
+Launch on the HPC compute session or approved CPU environment, bound to localhost:
 
 ```bash
 streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
+
+Enter or dictate a German sentence, review/edit the recognized text, then choose **Generate gloss**. The interface displays the original German input and predicted DGS gloss separately. German input is passed directly through the existing SEM-1 tokenizer, vocabulary, and autoregressive beam-search decoder; inputs above 50 tokens are rejected without truncation. The default decoding is beam width 3 and length penalty 1.0. Advanced decoding controls are available in the sidebar. Model weights are cached in the Streamlit process; CUDA is used when available, otherwise inference runs on CPU.
+
+The microphone uses the browser's Web Speech Recognition API with locale `de-DE`; browser support and microphone permission vary. The app itself does not upload or save microphone recordings, but browser recognition may use the browser vendor's speech service. Browser speech synthesis reads only the original German input sentence with a German voice. Predicted gloss is never sent to speech synthesis.
 
 From your workstation, forward that port over SSH (replace the host with your authorized login host):
 
@@ -83,7 +69,7 @@ From your workstation, forward that port over SSH (replace the host with your au
 ssh -N -L 8501:127.0.0.1:8501 <user>@<hpc-login-host>
 ```
 
-Then open `http://localhost:8501`. Do not bind to a public interface; this prototype has no authentication. Avoid running GPU inference on a login node; use CPU there or launch the app in an authorized compute session. The model is trained on PHOENIX14T weather-domain German and may not generalize to arbitrary domains. Gloss is an intermediate linguistic annotation, not a written sign language.
+Then open `http://localhost:8501`. Do not bind to a public interface; this prototype has no authentication. The model is trained on PHOENIX14T weather-domain German and may not generalize to arbitrary domains. Gloss is an intermediate linguistic annotation, not a written sign language.
 
 ## Documentation index
 `docs/`: PAPER_ANALYSIS, METHOD_IMPLEMENTATION, ARCHITECTURE, DATASET, DATA_ACCESS, HPC_ENVIRONMENT, ENVIRONMENT_SETUP, REPRODUCTION_PROTOCOL, EXPERIMENT_DESIGN, EVALUATION, KNOWN_ISSUES, RESEARCH_LOG.
