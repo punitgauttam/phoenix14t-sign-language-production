@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,11 +17,11 @@
   </style>
 </head>
 <body>
-  <div class="controls" aria-label="Speech controls">
-    <button id="mic" class="primary" type="button">🎙 Speak English</button>
-    <button id="play" type="button">▶ Play input audio</button>
-    <button id="stop" class="stop" type="button">■ Stop audio</button>
-    <div id="status" role="status" aria-live="polite">Speech controls use your browser. The app does not upload or store audio.</div>
+  <div class="controls" aria-label="Sprachsteuerung">
+    <button id="mic" class="primary" type="button">🎙 Deutsch sprechen</button>
+    <button id="play" type="button">▶ Eingabe vorlesen</button>
+    <button id="stop" class="stop" type="button">■ Wiedergabe stoppen</button>
+    <div id="status" role="status" aria-live="polite">Sprachfunktionen verwenden Ihren Browser. Die App lädt keine Audioaufnahme hoch und speichert sie nicht.</div>
   </div>
   <script>
     (() => {
@@ -29,7 +29,7 @@
       const play = document.getElementById("play");
       const stop = document.getElementById("stop");
       const status = document.getElementById("status");
-      let args = { source_text: "", language: "en-US" };
+      let args = { source_text: "", language: "de-DE" };
       let recognition = null;
       let eventCounter = 0;
 
@@ -59,78 +59,78 @@
       mic.addEventListener("click", () => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-          setStatus("Speech recognition is not supported in this browser. Type your sentence instead.", true);
+          setStatus("Spracherkennung wird in diesem Browser nicht unterstützt. Geben Sie den Satz stattdessen ein.", true);
           return;
         }
         if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-          setStatus("Microphone access requires HTTPS or localhost. Type your sentence instead.", true);
+          setStatus("Der Mikrofonzugriff erfordert HTTPS oder localhost. Geben Sie den Satz stattdessen ein.", true);
           return;
         }
         try {
           recognition = new SpeechRecognition();
-          recognition.lang = args.language || "en-US";
+          recognition.lang = args.language || "de-DE";
           recognition.continuous = false;
           recognition.interimResults = false;
           recognition.maxAlternatives = 1;
           mic.disabled = true;
-          setStatus("Listening… allow microphone access if your browser asks.");
+          setStatus("Hört zu … erlauben Sie den Mikrofonzugriff, falls der Browser danach fragt.");
           recognition.onresult = (event) => {
             const transcript = event.results?.[0]?.[0]?.transcript?.trim() || "";
             if (transcript) {
               publishTranscript(transcript);
-              setStatus("Recognized text inserted. Review or edit it before generating gloss.");
+              setStatus("Erkannter Text wurde eingefügt. Prüfen oder bearbeiten Sie ihn vor der Gloss-Erzeugung.");
             } else {
-              setStatus("No speech was recognized. Try again or type your sentence.", true);
+              setStatus("Es wurde keine Sprache erkannt. Versuchen Sie es erneut oder geben Sie den Satz ein.", true);
             }
           };
           recognition.onerror = (event) => {
             const messages = {
-              "not-allowed": "Microphone permission was denied. Allow it in browser settings or type your sentence.",
-              "service-not-allowed": "The browser speech-recognition service is unavailable or blocked.",
-              "audio-capture": "No microphone was found. Connect a microphone or type your sentence.",
-              "no-speech": "No speech was detected. Try again in a quiet environment.",
-              "network": "The browser speech service reported a network error. Type your sentence instead."
+              "not-allowed": "Der Mikrofonzugriff wurde verweigert. Erlauben Sie ihn in den Browsereinstellungen oder geben Sie den Satz ein.",
+              "service-not-allowed": "Der Spracherkennungsdienst des Browsers ist nicht verfügbar oder gesperrt.",
+              "audio-capture": "Es wurde kein Mikrofon gefunden. Schließen Sie ein Mikrofon an oder geben Sie den Satz ein.",
+              "no-speech": "Es wurde keine Sprache erkannt. Versuchen Sie es in einer ruhigen Umgebung erneut.",
+              "network": "Der Spracherkennungsdienst meldet einen Netzwerkfehler. Geben Sie den Satz stattdessen ein."
             };
-            setStatus(messages[event.error] || `Speech recognition failed (${event.error || "unknown error"}). Type your sentence instead.`, true);
+            setStatus(messages[event.error] || `Spracherkennung fehlgeschlagen (${event.error || "unbekannter Fehler"}). Geben Sie den Satz ein.`, true);
           };
           recognition.onend = () => { mic.disabled = false; };
           recognition.start();
         } catch (_) {
           mic.disabled = false;
-          setStatus("Could not start speech recognition. Check microphone permission or type your sentence.", true);
+          setStatus("Spracherkennung konnte nicht gestartet werden. Prüfen Sie die Mikrofonberechtigung oder geben Sie den Satz ein.", true);
         }
       });
 
       play.addEventListener("click", () => {
         if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-          setStatus("Speech synthesis is not supported in this browser.", true);
+          setStatus("Sprachausgabe wird in diesem Browser nicht unterstützt.", true);
           return;
         }
         const sourceText = String(args.source_text || "").trim();
         if (!sourceText) {
-          setStatus("Enter or recognize an English sentence before playing audio.", true);
+          setStatus("Geben Sie einen deutschen Satz ein oder sprechen Sie ihn, bevor Sie die Wiedergabe starten.", true);
           return;
         }
         const synth = window.speechSynthesis;
         const speak = () => {
           const voices = synth.getVoices();
-          const voice = voices.find(v => /^en([_-]|$)/i.test(v.lang));
+          const voice = voices.find(v => /^de([_-]|$)/i.test(v.lang));
           if (!voice) {
-            setStatus("No English speech voice is available. Install or enable an English voice in your browser or operating system.", true);
+            setStatus("Keine deutsche Stimme verfügbar. Aktivieren Sie eine deutsche Stimme im Browser oder Betriebssystem.", true);
             return;
           }
           synth.cancel();
           const utterance = new SpeechSynthesisUtterance(sourceText);
-          utterance.lang = args.language || "en-US";
+          utterance.lang = args.language || "de-DE";
           utterance.voice = voice;
-          utterance.onstart = () => setStatus("Playing the original input sentence…");
-          utterance.onend = () => setStatus("Input audio finished. Replay or edit the sentence.");
-          utterance.onerror = () => setStatus("Browser speech synthesis could not play this sentence.", true);
+          utterance.onstart = () => setStatus("Der eingegebene deutsche Satz wird vorgelesen …");
+          utterance.onend = () => setStatus("Wiedergabe beendet. Sie können erneut abspielen oder den Satz bearbeiten.");
+          utterance.onerror = () => setStatus("Die Sprachausgabe des Browsers konnte den Satz nicht wiedergeben.", true);
           synth.speak(utterance);
         };
         if (synth.getVoices().length) speak();
         else {
-          setStatus("Loading available English voices…");
+          setStatus("Verfügbare deutsche Stimmen werden geladen …");
           const timer = setTimeout(() => {
             synth.removeEventListener("voiceschanged", onVoices);
             speak();
@@ -147,7 +147,7 @@
       stop.addEventListener("click", () => {
         if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
-          setStatus("Input audio stopped.");
+          setStatus("Wiedergabe gestoppt.");
         }
       });
       window.addEventListener("pagehide", () => {

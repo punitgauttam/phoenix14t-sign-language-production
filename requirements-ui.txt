@@ -1,3 +1,2 @@
 # Optional UI-only dependency. Install into the same Python environment as the project.
 streamlit>=1.40,<2
-argostranslate>=1.11,<2
