@@ -11,6 +11,6 @@ _component = components.declare_component(
 )
 
 
-def source_speech_controls(source_text: str, language: str = "en-US", key: str = "source_speech"):
+def source_speech_controls(source_text: str, language: str = "de-DE", key: str = "source_speech"):
     """Render microphone transcription and TTS controls for the natural-language input only."""
     return _component(source_text=source_text, language=language, key=key, default=None)

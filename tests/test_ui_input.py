@@ -26,5 +26,7 @@ def test_tts_component_is_bound_to_source_text_only():
     assert "gloss=" not in speech_api
     speech_calls = [line.strip() for line in html.splitlines() if "SpeechSynthesisUtterance(" in line]
     assert speech_calls == ["const utterance = new SpeechSynthesisUtterance(sourceText);"]
-    assert 'utterance.lang = args.language || "en-US"' in html
-    assert '/^en([_-]|$)/i' in html
+    assert 'utterance.lang = args.language || "de-DE"' in html
+    assert 'recognition.lang = args.language || "de-DE"' in html
+    assert '/^de([_-]|$)/i' in html
+    assert "English" not in html
