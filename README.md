@@ -1,5 +1,23 @@
-# Stoll et al. (BMVC 2018): Sign Language Production with NMT and GANs, reproduction and extension
+# Sign Language Production: German Text → DGS Gloss (PHOENIX14T)
 
+**Reproduction and extension of Stoll et al. (BMVC 2018), with a Transformer model that beats the published Text-to-Gloss result.**
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-2.7-EE4C2C?logo=pytorch&logoColor=white) ![Slurm HPC](https://img.shields.io/badge/HPC-Slurm%20%2B%20Blackwell%20GPUs-555) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+
+| System | Dev BLEU-4 | Test BLEU-4 |
+|---|---:|---:|
+| Stoll et al., BMVC 2018 (published) | 16.34 | 15.26 |
+| **SEM-1 (this repo, symbolic Transformer)** | **19.65** | **17.34 (+2.08)** |
+
+**Highlights**
+- Re-implemented the full pipeline from the paper alone (the official repo has no training code). It's a faithful PyTorch port of the TF 1.3 GRU + Luong-attention + beam-search model, with unit tests covering the TF semantics and metrics that match the original scorers **bit-for-bit**.
+- Found a widely copied data issue: the common NSLT `train.gloss` file uses the *complex* annotation protocol (17% special tokens), while dev/test use the *simple* one ([docs/DATASET.md](docs/DATASET.md)).
+- Ran 13+ configured experiments on a Slurm GPU cluster. Model and decoder selection used dev data only, followed by a single recorded test evaluation ([FINAL_RESULTS_DEC_03.md](FINAL_RESULTS_DEC_03.md)).
+- Streamlit demo: type or dictate German (Web Speech API) and get the predicted DGS gloss sequence.
+
+---
+
+## Paper being reproduced
 Paper: S. Stoll, N. C. Camgoz, S. Hadfield, R. Bowden, *Sign Language Production using Neural Machine Translation and Generative Adversarial Networks*, BMVC 2018.
 
 The pipeline is **spoken German text → DGS gloss sequence → 2D upper-body pose sequence → sign video frames**:
@@ -7,7 +25,7 @@ The pipeline is **spoken German text → DGS gloss sequence → 2D upper-body po
 2. **Gloss→pose LUT**: OpenPose joints, neck/shoulder normalisation (Eq. 3–5), and DTW-averaged per-gloss templates (Eq. 6) (`src/slp/pose`).
 3. **Pose-conditioned generator**: the Figure-2 encoder/generator with skip connections, a conditional discriminator, and L_ga + L_pix (`src/slp/generation`).
 
-> Status, results and deviations: **`reports/FINAL_RESEARCH_REPORT.md`**. Chronological log: `docs/RESEARCH_LOG.md`.
+> Final results and selection protocol: **[FINAL_RESULTS_DEC_03.md](FINAL_RESULTS_DEC_03.md)**. Experiment log: [reports/experiment_results.md](reports/experiment_results.md).
 
 ## Key facts established
 
@@ -37,8 +55,7 @@ sbatch slurm/generation_train.sbatch configs/generation/baseline_paper.yaml G-B0
 ```
 
 ## Results
-Results appear only after the runs exist. See `reports/BASELINE_REPRODUCTION.md` and `reports/EXPERIMENT_RESULTS.md`.
-Paper Text2Gloss (Table 1): dev BLEU-4 16.34, test BLEU-4 15.26.
+SEM-1 (2-layer symbolic Transformer, 8 heads, d=256, 5.0M params; beam 3, length penalty 1.0) reaches **test BLEU-4 17.34**, compared with the paper's 15.26. Full table, methodology and scorer caveats: [FINAL_RESULTS_DEC_03.md](FINAL_RESULTS_DEC_03.md).
 
 ## Running the Web Interface
 
@@ -72,6 +89,6 @@ ssh -N -L 8501:127.0.0.1:8501 <user>@<hpc-login-host>
 Then open `http://localhost:8501`. Do not bind to a public interface; this prototype has no authentication. The model is trained on PHOENIX14T weather-domain German and may not generalize to arbitrary domains. Gloss is an intermediate linguistic annotation, not a written sign language.
 
 ## Documentation index
-`docs/`: PAPER_ANALYSIS, METHOD_IMPLEMENTATION, ARCHITECTURE, DATASET, DATA_ACCESS, HPC_ENVIRONMENT, ENVIRONMENT_SETUP, REPRODUCTION_PROTOCOL, EXPERIMENT_DESIGN, EVALUATION, KNOWN_ISSUES, RESEARCH_LOG.
+`docs/`: [PAPER_ANALYSIS](docs/PAPER_ANALYSIS.md), [METHOD_IMPLEMENTATION](docs/METHOD_IMPLEMENTATION.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DATASET](docs/DATASET.md), [DATA_ACCESS](docs/DATA_ACCESS.md), [REPRODUCTION_PROTOCOL](docs/REPRODUCTION_PROTOCOL.md), [EXPERIMENT_DESIGN](docs/EXPERIMENT_DESIGN.md), [EVALUATION](docs/EVALUATION.md), [KNOWN_ISSUES](docs/KNOWN_ISSUES.md).
 
-`reports/`: BASELINE_REPRODUCTION, EXPERIMENT_RESULTS, FINAL_RESEARCH_REPORT.
+`reports/`: [experiment_plan](reports/experiment_plan.md), [experiment_results](reports/experiment_results.md), [reproduction_status](reports/reproduction_status.md), [implementation_discrepancies](reports/implementation_discrepancies.md).
