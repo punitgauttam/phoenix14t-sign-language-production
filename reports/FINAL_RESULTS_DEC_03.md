@@ -71,4 +71,4 @@ For SEM-1, `meta.json` contains the fully resolved config, hardware/run metadata
 - The Stoll paper does not specify its exact BLEU scorer/tokenization implementation or clearly state its train-target annotation file. Exact scorer and training-data parity cannot be established from the paper.
 - This is a single-seed result. Test evaluation was performed once, after dev-only model and decoder selection.
 
-Checkpoint and fallback details are in [`reports/checkpoint_safety_audit.md`](reports/checkpoint_safety_audit.md); the current experiment summary and generated result table are in [`reports/experiment_results.md`](reports/experiment_results.md) and [`reports/data/t2g_results.md`](reports/data/t2g_results.md).
+Checkpoint and fallback details are in `reports/checkpoint_safety_audit.md` (kept on the cluster, not committed); the current experiment summary and generated result table are in [`experiment_results.md`](experiment_results.md) and `reports/data/t2g_results.md` (generated on the cluster, not committed).

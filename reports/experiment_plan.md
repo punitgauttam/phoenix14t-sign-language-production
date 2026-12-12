@@ -5,7 +5,7 @@
 - **SEM-1** (Stoll-Enhanced Model 1) is selected by dev: 19.6495 BLEU-4 with beam 3 / length penalty 1.0; final test BLEU-4 is 17.3443.
 - **SEM-2** (Stoll-Enhanced Model 2) has best dev BLEU-4 13.9097 at epoch 38; it was not selected for test.
 - SEM is the project-specific identity for these symbolic Transformer experiments. Their 2-layer, 8-head, 256-dimensional architecture is informed by Saunders, Camgoz and Bowden (ECCV 2020); keep that citation as methodology context.
-- Active runs and final evaluation are tracked in `reports/next_steps.md` and `FINAL_RESULTS_DEC_03.md`.
+- Active runs and final evaluation are tracked in `reports/next_steps.md` and `reports/FINAL_RESULTS_DEC_03.md`.
 
 - **Objective**: dev BLEU-4 > 16.34, and then test > 15.26 for the single selected model. tf-nmt BLEU, simple refs.
 - **Selection**: dev BLEU-4 only. Test is decoded once, for the final model.

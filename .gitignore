@@ -109,3 +109,6 @@ slurm-*.out
 
 # Default location for large files when $SLP_SCRATCH is unset
 scratch/
+
+# README images
+!docs/assets/*.png
