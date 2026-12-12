@@ -35,12 +35,13 @@ The pipeline is **spoken German text → DGS gloss sequence → 2D upper-body po
 - Data finding: the widely used NSLT `phoenix2014T.train.gloss` file is the **complex** train annotation (17% of tokens are `__ON__`/`__OFF__`/`loc-`/`cl-`/…), while dev/test references follow the simple protocol (`docs/DATASET.md`).
 
 ## Layout
-See `docs/ARCHITECTURE.md`. Large files live in `/scratch/punit.kumar.pg26/stoll-bmvc2018/`.
+See `docs/ARCHITECTURE.md`. Large files (dataset, pose caches, checkpoints, experiment outputs) live under `$SLP_SCRATCH`, e.g. `export SLP_SCRATCH=/scratch/<user>/stoll-bmvc2018` on an HPC cluster. If it is unset, a git-ignored `./scratch` folder in the repository is used. Config files refer to it as `${SLP_SCRATCH}`.
 
 ## Setup
 ```bash
-bash scripts/install_env.sh                      # conda env on scratch, torch 2.7.1+cu128
-PY=/scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp/bin/python
+conda env create -f environment.yml -p $SLP_SCRATCH/envs/slp   # torch 2.7.1+cu128
+PY=$SLP_SCRATCH/envs/slp/bin/python
+$PY -m pip install -e .
 $PY -m pytest                                    # CPU unit tests
 ```
 
@@ -61,10 +62,10 @@ SEM-1 (2-layer symbolic Transformer, 8 heads, d=256, 5.0M params; beam 3, length
 
 The Streamlit research prototype performs **German text-to-DGS-gloss prediction**. SEM-1 expects German input, which the interface passes directly to the unchanged best-development checkpoint. It predicts DGS gloss labels and does not create sign videos or animation.
 
-Use the existing HPC environment configured for this project. Its Python environment is `/scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp`:
+Use the existing HPC environment configured for this project. Its Python environment is `$SLP_SCRATCH/envs/slp`:
 
 ```bash
-source /scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp/bin/activate
+source $SLP_SCRATCH/envs/slp/bin/activate
 python -m pip install -r requirements-ui.txt
 ```
 

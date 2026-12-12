@@ -11,8 +11,8 @@ SEM (Stoll-Enhanced Model) is the project name for the symbolic Transformer expe
 
 | Project name | Experiment ID | Architecture and change | Best dev BLEU-4 | Test BLEU-4 | Checkpoint | Job |
 |---|---|---|---:|---:|---|---|
-| **SEM-1** | `T2G-Saunders-Symbolic-20261203-escale-do0.3` | 2-layer, 8-head, d=256 Transformer; embedding scale; dropout 0.3; Adam 1e-3; batch 8; seed 285 | **19.6495 (dev sweep; beam 3, LP 1.0)** | **17.3443** | `/scratch/punit.kumar.pg26/stoll-bmvc2018/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/best.pt` | 19754, CPU |
-| **SEM-2** | `T2G-Saunders-Symbolic-20261203-escale-ls0.1` | Same Transformer base; embedding scale; label smoothing 0.1; dropout 0.1; Adam 1e-3; batch 8; seed 285 | 13.91 (epoch 38; resumable checkpoint saved at time warning) | not evaluated | `/scratch/punit.kumar.pg26/stoll-bmvc2018/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-ls0.1/best.pt` | 19755, CPU |
+| **SEM-1** | `T2G-Saunders-Symbolic-20261203-escale-do0.3` | 2-layer, 8-head, d=256 Transformer; embedding scale; dropout 0.3; Adam 1e-3; batch 8; seed 285 | **19.6495 (dev sweep; beam 3, LP 1.0)** | **17.3443** | `$SLP_SCRATCH/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/best.pt` | 19754, CPU |
+| **SEM-2** | `T2G-Saunders-Symbolic-20261203-escale-ls0.1` | Same Transformer base; embedding scale; label smoothing 0.1; dropout 0.1; Adam 1e-3; batch 8; seed 285 | 13.91 (epoch 38; resumable checkpoint saved at time warning) | not evaluated | `$SLP_SCRATCH/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-ls0.1/best.pt` | 19755, CPU |
 
 The dev-only selector chose SEM-1 using beam 3 and length penalty 1.0. CPU job 19791 evaluated the selected checkpoint on test once; test results did not affect model or decoder selection. SEM-2 remains a dev-only candidate.
 

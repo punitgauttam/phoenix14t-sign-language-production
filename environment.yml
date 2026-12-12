@@ -1,6 +1,6 @@
 # Conda env for the modern PyTorch re-implementation. Created at:
-#   /scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp
-# Use scripts/install_env.sh (installs the large CUDA wheels one by one; see docs/KNOWN_ISSUES.md).
+#   $SLP_SCRATCH/envs/slp
+# Create with: conda env create -f environment.yml -p $SLP_SCRATCH/envs/slp (see docs/KNOWN_ISSUES.md for large CUDA wheels).
 name: slp
 channels: [conda-forge]
 dependencies:

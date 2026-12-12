@@ -1,17 +1,17 @@
 # Reproduction protocol
 
-All commands run from the project root. `PY=/scratch/punit.kumar.pg26/stoll-bmvc2018/envs/slp/bin/python`.
+All commands run from the project root. `PY=$SLP_SCRATCH/envs/slp/bin/python`.
 
 ## 0. Environment and tests (login node)
 ```bash
-bash scripts/install_env.sh
+conda env create -f environment.yml -p $SLP_SCRATCH/envs/slp && $SLP_SCRATCH/envs/slp/bin/python -m pip install -e .
 $PY -m pytest
 ```
 
 ## 1. Data
 ```bash
 # PHOENIX14T (public, 41.7 GB) -> scratch, then extract
-cd /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/raw && wget -c https://www-i6.informatik.rwth-aachen.de/ftp/pub/rwth-phoenix/2016/phoenix-2014-T.v3.tar.gz
+cd $SLP_SCRATCH/data/phoenix14t/raw && wget -c https://www-i6.informatik.rwth-aachen.de/ftp/pub/rwth-phoenix/2016/phoenix-2014-T.v3.tar.gz
 tar xzf phoenix-2014-T.v3.tar.gz -C ..          # via slurm/cpu_job or on the login node
 $PY scripts/validate_phoenix.py --out reports/data/phoenix_validation.json
 ```

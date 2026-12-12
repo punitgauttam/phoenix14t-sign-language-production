@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from slp.data.phoenix import find_root, load_split
+from slp.utils.experiment import SCRATCH_ROOT
 from slp.pose.dtw import dtw_path, frame_cost
 from slp.pose.joints import COCO18_TO_OURS
 from slp.pose.lut import GlossLUT
@@ -63,8 +64,8 @@ def eval_lut(lut: GlossLUT, seqs, glosses, blend: int = 0) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t")
-    ap.add_argument("--pose", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/pose_openpose_coco18")
+    ap.add_argument("--base", default=str(SCRATCH_ROOT / "data/phoenix14t"))
+    ap.add_argument("--pose", default=str(SCRATCH_ROOT / "data/phoenix14t/pose_openpose_coco18"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--exp-id", required=True)
     ap.add_argument("--segment", default="uniform")

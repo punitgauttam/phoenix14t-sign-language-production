@@ -7,14 +7,14 @@ hypothesis: >-
   the paper's optimiser settings, reaches the reported dev/test BLEU-4 (16.34/15.26) within seed noise
   under the authors' BLEU/ROUGE implementation.
 data:
-  train_src: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.train.de
-  train_tgt: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.train.gloss
-  dev_src:   /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.dev.de
-  dev_tgt:   /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.dev.gloss
-  test_src:  /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.test.de
-  test_tgt:  /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.test.gloss
-  src_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.vocab.de     # [B*] train-split vocab
-  tgt_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text/phoenix2014T.vocab.gloss
+  train_src: ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.train.de
+  train_tgt: ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.train.gloss
+  dev_src:   ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.dev.de
+  dev_tgt:   ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.dev.gloss
+  test_src:  ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.test.de
+  test_tgt:  ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.test.gloss
+  src_vocab: ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.vocab.de     # [B*] train-split vocab
+  tgt_vocab: ${SLP_SCRATCH}/data/phoenix14t/nslt_text/phoenix2014T.vocab.gloss
   src_max_len: 50        # [B] tf-nmt default (no train sentence exceeds 53 tokens; 3 truncated)
   tgt_max_len: 50        # [B]
   source_reverse: false  # [B] default; NSLT command line used true for Sign2Text -> ablation

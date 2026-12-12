@@ -14,9 +14,10 @@ import json
 import re
 import statistics as st
 from collections import Counter
+import os
 from pathlib import Path
 
-BASE = Path("/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t")
+BASE = Path(os.environ.get("SLP_SCRATCH", Path(__file__).resolve().parents[1] / "scratch")) / "data/phoenix14t"
 SPLITS = ("train", "dev", "test")
 
 

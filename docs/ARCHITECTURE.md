@@ -11,7 +11,7 @@ stoll-bmvc2018-sign-language-production/          (git-free source tree, /home; 
 │   ├── evaluation/  nmt_metrics.py image_metrics.py
 │   └── utils/       experiment.py              (seed, config, registry, hardware, signals)
 ├── scripts/        validate_phoenix.py extract_pose_phoenix.py build_frame_cache.py build_lut.py
-│                   analyze_t2g.py prepare_bpe.py eval_generation.py produce_videos.py install_env.sh
+│                   analyze_t2g.py prepare_bpe.py eval_generation.py produce_videos.py
 ├── slurm/          env.sh + *.sbatch (rtx / msai-ai-dl / course; USR1 checkpoint + resume)
 ├── tests/          CPU unit tests (metrics bit-exact vs originals; TF semantics; pose maths; GAN shapes)
 ├── third_party/    unmodified text2gloss, tf-nmt tf-1.2, nslt (SOURCES.txt has the commit hashes)
@@ -19,7 +19,7 @@ stoll-bmvc2018-sign-language-production/          (git-free source tree, /home; 
 ├── docs/ reports/
 └── outputs/        small copies of final predictions and figures
 
-/scratch/punit.kumar.pg26/stoll-bmvc2018/       (large files)
+$SLP_SCRATCH/       (large files)
 ├── envs/slp/                     conda env
 ├── downloads/{paper,repo,text2gloss_model}/
 ├── data/phoenix14t/{raw,PHOENIX-2014-T-release-v3,nslt_text,bpe*,pose_openpose_coco18,frame_cache128_s4}

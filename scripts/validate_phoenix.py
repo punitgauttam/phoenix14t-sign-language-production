@@ -20,13 +20,14 @@ from collections import Counter
 from pathlib import Path
 
 from slp.data.phoenix import SPLITS, find_root, load_split
+from slp.utils.experiment import SCRATCH_ROOT
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t")
-    ap.add_argument("--nslt", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text")
-    ap.add_argument("--sign-dir", default="/home/punit.kumar.pg26/projects/stoll-bmvc2018-sign-language-production/third_party/nslt/Data")
+    ap.add_argument("--base", default=str(SCRATCH_ROOT / "data/phoenix14t"))
+    ap.add_argument("--nslt", default=str(SCRATCH_ROOT / "data/phoenix14t/nslt_text"))
+    ap.add_argument("--sign-dir", default=str(Path(__file__).resolve().parents[1] / "third_party/nslt/Data"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--frame-check", type=int, default=200, help="samples per split to open frames")
     a = ap.parse_args()

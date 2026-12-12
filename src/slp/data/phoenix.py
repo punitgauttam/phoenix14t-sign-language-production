@@ -12,8 +12,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from slp.utils.experiment import SCRATCH_ROOT
+
 SPLITS = ("train", "dev", "test")
-DEFAULT_ROOT = Path("/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/PHOENIX-2014-T-release-v3/PHOENIX-2014-T")
+DEFAULT_ROOT = SCRATCH_ROOT / "data/phoenix14t/PHOENIX-2014-T-release-v3/PHOENIX-2014-T"
 
 
 @dataclass

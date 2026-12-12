@@ -16,6 +16,7 @@ import numpy as np
 import torch
 
 from slp.generation.data import SIZE, FrameCache, PoseFrameDataset
+from slp.utils.experiment import SCRATCH_ROOT
 from slp.generation.networks import EncoderGenerator
 from slp.evaluation.image_metrics import LPIPS, pose_adherence, ssim_psnr
 from slp.pose.joints import COCO18_TO_OURS
@@ -33,7 +34,7 @@ def main() -> None:
     ap.add_argument("--ckpt", default="G_finetune.pt")
     ap.add_argument("--split", default="dev")
     ap.add_argument("--max-frames", type=int, default=2000)
-    ap.add_argument("--weights", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/models/openpose/body_pose_model.pth")
+    ap.add_argument("--weights", default=str(SCRATCH_ROOT / "models/openpose/body_pose_model.pth"))
     a = ap.parse_args()
     exp = Path(a.exp_dir)
     meta = json.loads((exp / "meta.json").read_text())

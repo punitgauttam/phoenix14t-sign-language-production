@@ -20,6 +20,7 @@ import numpy as np
 import torch
 
 from slp.data.phoenix import find_root, load_split
+from slp.utils.experiment import SCRATCH_ROOT
 from slp.generation.data import SIZE, FrameCache, raw_xy_to_128, square_resize, to_tensor
 from slp.generation.networks import EncoderGenerator
 from slp.pose.heatmap import binary_heatmap
@@ -69,8 +70,8 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=6)
     ap.add_argument("--names", nargs="*", default=None)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--base", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t")
-    ap.add_argument("--pose", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/pose_openpose_coco18")
+    ap.add_argument("--base", default=str(SCRATCH_ROOT / "data/phoenix14t"))
+    ap.add_argument("--pose", default=str(SCRATCH_ROOT / "data/phoenix14t/pose_openpose_coco18"))
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     exp = Path(a.gen_exp)

@@ -12,7 +12,7 @@ Each entry records what was checked, when, and the outcome. Nothing was download
 | Access | public HTTP download; no registration or credentials |
 | Licence | page links to **CC BY-NC-SA 3.0** (non-commercial research use; share-alike) |
 | Citation | Camgoz et al., *Neural Sign Language Translation*, CVPR 2018 |
-| Storage | `/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/raw/` (scratch: 187 TB free, no user quota) |
+| Storage | `$SLP_SCRATCH/data/phoenix14t/raw/` (scratch: 187 TB free, no user quota) |
 | Download | `wget -c` on the login node, started 00:39 IST, resumable |
 | Page `README` link | returns 404, so the README is taken from inside the archive |
 

@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 
 from slp.data.phoenix import find_root, load_split
+from slp.utils.experiment import SCRATCH_ROOT
 from slp.generation.data import SIZE, choose_base_frames, keypoints_to_128, square_resize
 
 
@@ -34,9 +35,9 @@ def _read(args):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t")
-    ap.add_argument("--pose", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/pose_openpose_coco18")
-    ap.add_argument("--out", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/frame_cache128_s4")
+    ap.add_argument("--base", default=str(SCRATCH_ROOT / "data/phoenix14t"))
+    ap.add_argument("--pose", default=str(SCRATCH_ROOT / "data/phoenix14t/pose_openpose_coco18"))
+    ap.add_argument("--out", default=str(SCRATCH_ROOT / "data/phoenix14t/frame_cache128_s4"))
     ap.add_argument("--stride", type=int, default=4)
     ap.add_argument("--splits", nargs="+", default=["train", "dev", "test"])
     ap.add_argument("--dense-eval", action="store_true", help="stride 1 for dev/test")

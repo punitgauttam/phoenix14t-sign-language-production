@@ -17,7 +17,9 @@ from typing import Any, Dict, Optional
 import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-SCRATCH_ROOT = Path(os.environ.get("SLP_SCRATCH", "/scratch/punit.kumar.pg26/stoll-bmvc2018"))
+# Large files (data, checkpoints, experiment outputs) live under $SLP_SCRATCH;
+# without it, a git-ignored ./scratch folder in the repository is used.
+SCRATCH_ROOT = Path(os.environ.get("SLP_SCRATCH", str(PROJECT_ROOT / "scratch"))).expanduser()
 REGISTRY = PROJECT_ROOT / "experiments" / "registry.jsonl"
 
 
@@ -104,10 +106,21 @@ class StopFlag:
         self.stop = True
 
 
+def _expand_scratch(value: Any) -> Any:
+    """Replace ``${SLP_SCRATCH}`` in config strings with :data:`SCRATCH_ROOT`."""
+    if isinstance(value, str):
+        return value.replace("${SLP_SCRATCH}", str(SCRATCH_ROOT))
+    if isinstance(value, dict):
+        return {k: _expand_scratch(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_expand_scratch(v) for v in value]
+    return value
+
+
 def load_yaml(path: str | Path) -> Dict[str, Any]:
     import yaml
     with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return _expand_scratch(yaml.safe_load(f))
 
 
 def deep_update(base: Dict[str, Any], upd: Dict[str, Any]) -> Dict[str, Any]:

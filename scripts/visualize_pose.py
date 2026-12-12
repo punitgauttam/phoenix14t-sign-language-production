@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from slp.data.phoenix import find_root, load_split
+from slp.utils.experiment import SCRATCH_ROOT
 from slp.pose.dtw import warp_to_reference
 from slp.pose.joints import BONES, COCO18_TO_OURS, J
 from slp.pose.lut import GlossLUT, uniform_segments
@@ -60,8 +61,8 @@ def plot_traj(seqs, title, path, joint="r_wrist"):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t")
-    ap.add_argument("--pose", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/pose_openpose_coco18")
+    ap.add_argument("--base", default=str(SCRATCH_ROOT / "data/phoenix14t"))
+    ap.add_argument("--pose", default=str(SCRATCH_ROOT / "data/phoenix14t/pose_openpose_coco18"))
     ap.add_argument("--lut", required=True)
     ap.add_argument("--gloss", default="REGEN")
     ap.add_argument("--n-seq", type=int, default=2)

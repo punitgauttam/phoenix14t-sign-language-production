@@ -2,7 +2,7 @@
 
 ## 2026-12-03
 
-**00:30 Workspace audit.** Started in `~/projects/sign2gpt-research`. All subdirectories are empty, including `legacy_notes/`, so there are no Sign2GPT notes to quarantine. `~/projects/Sign2GPT` and `/scratch/.../sign2gpt-research/*` are also empty. Nothing was deleted or renamed. New project root: `~/projects/stoll-bmvc2018-sign-language-production`. New scratch root: `/scratch/punit.kumar.pg26/stoll-bmvc2018`.
+**00:30 Workspace audit.** Started in `~/projects/sign2gpt-research`. All subdirectories are empty, including `legacy_notes/`, so there are no Sign2GPT notes to quarantine. `~/projects/Sign2GPT` and `/scratch/.../sign2gpt-research/*` are also empty. Nothing was deleted or renamed. New project root: `~/projects/stoll-bmvc2018-sign-language-production`. New scratch root: `$SLP_SCRATCH`.
 
 **00:33 HPC audit** (docs/HPC_ENVIRONMENT.md).
 - Partitions `rtx` (MIG slices) and `h200` (not allowed for our QoS).

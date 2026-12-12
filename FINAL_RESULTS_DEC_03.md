@@ -21,7 +21,7 @@ SEM-1 is our project-specific model name. Its existing run directory is `T2G-Sau
 - **Architecture:** symbolic Transformer, 2 layers, 8 heads, hidden size 256, feed-forward size 1024, embedding scaling, dropout 0.3; 4,984,576 parameters.
 - **Training:** German text to official simple-protocol PHOENIX14T train glosses; seed 285; batch size 8; Adam at 0.001; gradient norm clip 5; plateau schedule. The published Stoll Text-to-Gloss system instead uses a 4-layer, 1000-unit GRU encoder/decoder with Luong attention, dropout 0.2, Adam at 1e-5 and 30 epochs. The paper does not clearly identify which PHOENIX14T training gloss annotation file it used; SEM-1's training annotation choice is recorded in its config and metadata.
 - **Methodology reference:** the Transformer design follows the progressive Transformer approach in [Saunders, Camgoz and Bowden, “Progressive Transformers for End-to-End Sign Language Production,” ECCV 2020](https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/1430_ECCV_2020_paper.php). This is methodology provenance; SEM-1 remains the project model name.
-- **Checkpoint:** `/scratch/punit.kumar.pg26/stoll-bmvc2018/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/best.pt`.
+- **Checkpoint:** `$SLP_SCRATCH/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/best.pt`.
 - **Dev-only selection:** decoder sweep selected beam width 3 and length penalty 1.0, yielding dev BLEU-4 19.6494748463. The checkpoint's greedy dev score was 19.3804695294 at epoch 49.
 - **Final test:** BLEU-1 54.4942, BLEU-2 34.8763, BLEU-3 24.0836, BLEU-4 17.3443344979. Job 19791 ran CPU-only and completed in 4 minutes 25 seconds. No test result was used for model or decoder selection.
 
@@ -47,7 +47,7 @@ source slurm/env.sh
   --config configs/text2gloss/saunders_symbolic.yaml \
   --exp-id T2G-Saunders-Symbolic-20261203-escale-do0.3 \
   --eval-only \
-  --checkpoint /scratch/punit.kumar.pg26/stoll-bmvc2018/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/best.pt \
+  --checkpoint $SLP_SCRATCH/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/best.pt \
   --split test \
   --set model.emb_scale=true model.dropout=0.3 \
         eval.beam_width=3 eval.length_penalty_weight=1.0
@@ -59,9 +59,9 @@ A read-only inventory found resolved config and source-hash metadata plus `best.
 
 For SEM-1, `meta.json` contains the fully resolved config, hardware/run metadata and source hash `c01180e52599ff47`. This is the project's 16-hex-character SHA-256 prefix over the Python files in `src/`; it matches the current source tree. The YAML config is `configs/text2gloss/saunders_symbolic.yaml` (SHA-256 `aac2024a9a080c5fe0610cc3c98ae47fbdbc355754c8b7a8a536b57e5a845451`).
 
-- Selection: `/scratch/punit.kumar.pg26/stoll-bmvc2018/experiments/text2gloss/final_selected_model.json` (`selection_split: dev`; checkpoint, dev score, beam and length penalty recorded).
+- Selection: `$SLP_SCRATCH/experiments/text2gloss/final_selected_model.json` (`selection_split: dev`; checkpoint, dev score, beam and length penalty recorded).
 - Dev sweep: SEM-1's `decode_sweep_dev.json` and `decode_sweep/dev_bw*_lp*.hyp` files; ten settings are recorded. `best_dev.metrics.json` and `best_dev.hyp` preserve greedy validation output.
-- Test metrics: `/scratch/punit.kumar.pg26/stoll-bmvc2018/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/test_eval_20261203-200711.metrics.json` (SHA-256 `bf923a3b90a6ebbaae800b3f112b800919dfd0455d8cc638ddfb90bd36e276e6`).
+- Test metrics: `$SLP_SCRATCH/experiments/text2gloss/T2G-Saunders-Symbolic-20261203-escale-do0.3/test_eval_20261203-200711.metrics.json` (SHA-256 `bf923a3b90a6ebbaae800b3f112b800919dfd0455d8cc638ddfb90bd36e276e6`).
 - Test predictions: adjacent `test_eval_20261203-200711.hyp` (642 lines; SHA-256 `ece97363b772e41061ad2d4508d4d5f99f39f7f56269a07006cffb0cb63e9827`).
 - Selected checkpoint SHA-256: `4e647a3f6dcc92934c446c77cb15a927eb6d50e6ac19cf17030d7dec92625abb`.
 

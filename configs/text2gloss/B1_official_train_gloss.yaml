@@ -7,5 +7,5 @@ hypothesis: >-
   Training on the official simple-protocol train annotation removes this train/test target mismatch and raises
   dev BLEU-4 (precision and brevity both closer to the references). Everything else identical to B0.
 data:
-  train_tgt: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/official_gloss/phoenix2014T.train.gloss
-  tgt_vocab: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/official_gloss/phoenix2014T.vocab.gloss
+  train_tgt: ${SLP_SCRATCH}/data/phoenix14t/official_gloss/phoenix2014T.train.gloss
+  tgt_vocab: ${SLP_SCRATCH}/data/phoenix14t/official_gloss/phoenix2014T.vocab.gloss

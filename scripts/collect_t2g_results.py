@@ -14,7 +14,7 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(os.environ.get("SLP_SCRATCH", "/scratch/punit.kumar.pg26/stoll-bmvc2018")) / "experiments" / "text2gloss"
+ROOT = Path(os.environ.get("SLP_SCRATCH", Path(__file__).resolve().parents[1] / "scratch")) / "experiments" / "text2gloss"
 PAPER = {"dev_bleu4": 16.34, "test_bleu4": 15.26}
 PROJECT_NAMES = {
     "T2G-Saunders-Symbolic-20261203": "SEM-pilot",

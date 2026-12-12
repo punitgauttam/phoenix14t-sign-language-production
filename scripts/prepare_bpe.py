@@ -14,6 +14,7 @@ import argparse
 import collections
 import json
 import shutil
+import os
 from pathlib import Path
 
 EOW = "</w>"
@@ -63,7 +64,7 @@ def apply_word(w: str, ranks: dict, cache: dict) -> list:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src-dir", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/nslt_text")
+    ap.add_argument("--src-dir", default=str(Path(os.environ.get("SLP_SCRATCH", Path(__file__).resolve().parents[1] / "scratch")) / "data/phoenix14t/nslt_text"))
     ap.add_argument("--merges", type=int, required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

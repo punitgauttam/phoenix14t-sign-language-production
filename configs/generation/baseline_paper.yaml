@@ -5,7 +5,7 @@ hypothesis: >-
   fine-tuning signer whose pose follows the conditioning skeleton (measurable by OpenPose re-detection) and
   whose appearance matches the signer (SSIM/LPIPS vs GT on held-out dev frames).
 data:
-  cache: /scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/frame_cache128_s4   # [C] stride-4 train frames
+  cache: ${SLP_SCRATCH}/data/phoenix14t/frame_cache128_s4   # [C] stride-4 train frames
   finetune_signer: auto      # [C] signer with the most training frames ("one signer" [A])
 model:
   use_skips: true            # [A]

@@ -20,6 +20,7 @@ import torch
 from torch.utils.data import DataLoader, Dataset
 
 from slp.data.phoenix import find_root, load_split
+from slp.utils.experiment import SCRATCH_ROOT
 from slp.pose.openpose import OpenPoseExtractor
 from slp.utils.experiment import StopFlag, hardware_info, now, write_json
 
@@ -44,8 +45,8 @@ class Frames(Dataset):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t")
-    ap.add_argument("--weights", default="/scratch/punit.kumar.pg26/stoll-bmvc2018/models/openpose/body_pose_model.pth")
+    ap.add_argument("--base", default=str(SCRATCH_ROOT / "data/phoenix14t"))
+    ap.add_argument("--weights", default=str(SCRATCH_ROOT / "models/openpose/body_pose_model.pth"))
     ap.add_argument("--split", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--shard-size", type=int, default=250)

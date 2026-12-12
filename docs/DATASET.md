@@ -2,7 +2,7 @@
 
 ## PHOENIX14T: verified contents
 
-Extracted to `/scratch/punit.kumar.pg26/stoll-bmvc2018/data/phoenix14t/PHOENIX-2014-T-release-v3/`. The archive is 41,699,758,035 bytes, equal to the HTTP Content-Length. Extracted size is 41 GB, with **947,756 PNG frames**.
+Extracted to `$SLP_SCRATCH/data/phoenix14t/PHOENIX-2014-T-release-v3/`. The archive is 41,699,758,035 bytes, equal to the HTTP Content-Length. Extracted size is 41 GB, with **947,756 PNG frames**.
 
 ```text
 PHOENIX-2014-T/

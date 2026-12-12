@@ -106,3 +106,6 @@ slurm-*.out
 /third_party/nslt/Mean/
 /third_party/tf-nmt-1.2/nmt/testdata/
 /third_party/tf-nmt-1.2/nmt/g3doc/img/
+
+# Default location for large files when $SLP_SCRATCH is unset
+scratch/

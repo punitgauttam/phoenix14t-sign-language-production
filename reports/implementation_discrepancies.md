@@ -1,7 +1,7 @@
 # Implementation discrepancies: paper vs our Text2Gloss
 
 Tags: **[A]** stated in the paper. **[B]** tf-nmt tf-1.2 / TF 1.3 semantics, which the README names as the toolchain. **[B\*]** same-lab NSLT fork default, not confirmed for Text2Gloss. **[C]** our decision.
-Evidence paths are relative to the project root or to `/scratch/punit.kumar.pg26/stoll-bmvc2018/` (S/).
+Evidence paths are relative to the project root or to `$SLP_SCRATCH/` (S/).
 
 | # | Paper specification | Our implementation (B0) | Difference | Impact | Evidence | Proposed action |
 |---|---|---|---|---|---|---|
