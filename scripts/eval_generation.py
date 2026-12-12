@@ -37,7 +37,7 @@ def main() -> None:
     ap.add_argument("--weights", default=str(SCRATCH_ROOT / "models/openpose/body_pose_model.pth"))
     a = ap.parse_args()
     exp = Path(a.exp_dir)
-    meta = json.loads((exp / "meta.json").read_text())
+    meta = json.loads((exp / "meta.json").read_text(encoding="utf-8"))
     cfg = meta["config"]
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     cache = FrameCache(cfg["data"]["cache"])

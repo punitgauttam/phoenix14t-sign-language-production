@@ -82,7 +82,7 @@ def main(argv=None) -> None:
             "hardware": hardware_info(), "source_hash": source_hash(), "start_time": state["start_time"]}
     write_json(out / "meta.json", meta)
     print(json.dumps({k: v for k, v in meta.items() if k != "config"}, indent=1, default=str), flush=True)
-    log = open(out / "train_log.jsonl", "a")
+    log = open(out / "train_log.jsonl", "a", encoding="utf-8")
     stop = StopFlag()
     lam = tr.get("lambda_pix", 1.0)
     total = sum(s[1] for s in stage_iters)

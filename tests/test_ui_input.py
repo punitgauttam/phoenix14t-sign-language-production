@@ -20,8 +20,8 @@ def test_tts_component_is_bound_to_source_text_only():
     from pathlib import Path
 
     component = Path(__file__).parents[1] / "ui/speech_component/index.html"
-    speech_api = (Path(__file__).parents[1] / "ui/speech.py").read_text()
-    html = component.read_text()
+    speech_api = (Path(__file__).parents[1] / "ui/speech.py").read_text(encoding="utf-8")
+    html = component.read_text(encoding="utf-8")
     assert "source_text=source_text" in speech_api
     assert "gloss=" not in speech_api
     speech_calls = [line.strip() for line in html.splitlines() if "SpeechSynthesisUtterance(" in line]

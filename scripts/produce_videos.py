@@ -75,7 +75,7 @@ def main() -> None:
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     exp = Path(a.gen_exp)
-    meta = json.loads((exp / "meta.json").read_text())
+    meta = json.loads((exp / "meta.json").read_text(encoding="utf-8"))
     cfg = meta["config"]; signer = meta["finetune_signer"]
     radius = cfg["model"].get("heatmap_radius", 3.0)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -134,7 +134,7 @@ def main() -> None:
         report.append({"name": s.name, "signer": s.speaker, "text": s.translation, "gloss_gt": s.orth,
                        "gloss_pred": hyps[i], "n_frames_gt": len(gt_frames), "n_frames_lut": len(seq_lut),
                        "n_frames_full": len(seq_full)})
-    (out / "sequences.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    (out / "sequences.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(report, indent=1, ensure_ascii=False))
 
 

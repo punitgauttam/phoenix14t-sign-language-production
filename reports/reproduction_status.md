@@ -19,7 +19,7 @@ Classification used below:
 | Pose normalisation (Eq. 3–5) | re-implementation; head = nose and abs(·) as a norm are approximations | tests/test_pose_gan.py |
 | Gloss → pose LUT with DTW mean (Eq. 6) | approximate: **uniform gloss segmentation**, because PHOENIX14T has no gloss timing | LUT-B0-uniform: dev DTW-MJE 12.13 px vs 14.05 for a static pose |
 | Text → gloss → pose (FULL, without GAN) | re-implementation | dev DTW-MJE with B0 glosses 12.67 px (reports/data/text2pose_dev_B0.json). Improved-model glosses pending |
-| Pose-conditioned GAN generator (Fig. 2) | re-implemented and smoke-tested only | **SMILE is restricted** (Zenodo 7701457, no public files); a PHOENIX-frame substitute is documented as D5. No full GAN training this session |
+| Pose-conditioned GAN generator (Fig. 2) | re-implemented and smoke-tested only | **SMILE is restricted** (Zenodo 7701457, no public files); a PHOENIX-frame substitute is documented as D5. Full GAN training has not been completed |
 | Video generation / qualitative Table 3 | not reproduced | depends on the GAN. Eight skeleton demo videos exist (pose only, no images) |
 
 ## Claims we can and cannot make

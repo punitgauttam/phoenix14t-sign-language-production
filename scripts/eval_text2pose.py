@@ -56,8 +56,8 @@ def main():
         print(f"{name:>12}: DTW-MJE {r['dtw_mje_px']:.4f} (median {r['dtw_mje_px_median']:.4f}) "
               f"n={r['n_eval']} empty={r['n_empty']} lut-oov={oov:.3f}", flush=True)
     ev = Path(a.lut).with_suffix(".eval.json")
-    if ev.exists() and a.split == json.loads(ev.read_text())["eval_split"]:
-        ref = json.loads(ev.read_text())["metrics"]["dtw_mje_px"]
+    if ev.exists() and a.split == json.loads(ev.read_text(encoding="utf-8"))["eval_split"]:
+        ref = json.loads(ev.read_text(encoding="utf-8"))["metrics"]["dtw_mje_px"]
         res["gt_matches_lut_eval_json"] = abs(ref - res["results"]["GT_gloss"]["dtw_mje_px"]) < 1e-6
         print("GT reproduces LUT eval.json:", res["gt_matches_lut_eval_json"], ref)
     write_json(Path(a.out), res)

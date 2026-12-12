@@ -24,16 +24,16 @@ PROJECT_NAMES = {
 
 
 def load(exp: Path):
-    meta = json.loads((exp / "meta.json").read_text()) if (exp / "meta.json").exists() else {}
+    meta = json.loads((exp / "meta.json").read_text(encoding="utf-8")) if (exp / "meta.json").exists() else {}
     hist, train = [], []
     if (exp / "train_log.jsonl").exists():
-        for l in open(exp / "train_log.jsonl"):
+        for l in open(exp / "train_log.jsonl", encoding="utf-8"):
             r = json.loads(l)
             (hist if "dev" in r else train if "train_ppl" in r else []).append(r)
-    summ = json.loads((exp / "summary.json").read_text()) if (exp / "summary.json").exists() else None
+    summ = json.loads((exp / "summary.json").read_text(encoding="utf-8")) if (exp / "summary.json").exists() else None
     best = max(hist, key=lambda r: r["dev"]["bleu4"]) if hist else None
     tests = sorted(glob.glob(str(exp / "test_eval_*.metrics.json")))
-    test = json.loads(Path(tests[-1]).read_text())["metrics"] if tests else None
+    test = json.loads(Path(tests[-1]).read_text(encoding="utf-8"))["metrics"] if tests else None
     cfg = meta.get("config", {})
     tr = cfg.get("train", {})
     model = cfg.get("model", {})
@@ -75,9 +75,9 @@ def main():
     md = "\n".join(lines)
     print(md)
     if a.md:
-        Path(a.md).write_text(md + "\n")
+        Path(a.md).write_text(md + "\n", encoding="utf-8")
     if a.json:
-        Path(a.json).write_text(json.dumps(rows, indent=1, default=str))
+        Path(a.json).write_text(json.dumps(rows, indent=1, default=str), encoding="utf-8")
 
 
 if __name__ == "__main__":

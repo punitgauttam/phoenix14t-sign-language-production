@@ -72,12 +72,12 @@ def choose_base_frames(index: Dict[str, np.ndarray], split: str = "train") -> Di
 class FrameCache:
     def __init__(self, root: str | Path):
         self.root = Path(root)
-        meta = json.loads((self.root / "meta.json").read_text())
+        meta = json.loads((self.root / "meta.json").read_text(encoding="utf-8"))
         self.n = meta["n"]
         self.frames = np.memmap(self.root / "frames.u8", np.uint8, "r", shape=(self.n, SIZE, SIZE, 3))
         z = np.load(self.root / "index.npz", allow_pickle=True)
         self.index = {k: z[k] for k in z.files}
-        self.base = {k: int(v) for k, v in json.loads((self.root / "base_frames.json").read_text()).items()}
+        self.base = {k: int(v) for k, v in json.loads((self.root / "base_frames.json").read_text(encoding="utf-8")).items()}
 
 
 def to_tensor(img: np.ndarray) -> torch.Tensor:

@@ -30,7 +30,7 @@ def main():
     if a.threads:
         torch.set_num_threads(a.threads)
     d = SCRATCH_ROOT / "experiments" / "text2gloss" / a.exp
-    cfg = json.loads((d / "meta.json").read_text())["config"]
+    cfg = json.loads((d / "meta.json").read_text(encoding="utf-8"))["config"]
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     sv, tv, mcfg = build(cfg)
     model = build_model(mcfg).to(dev)

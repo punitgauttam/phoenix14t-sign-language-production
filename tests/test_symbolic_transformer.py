@@ -80,14 +80,14 @@ def test_saunders_bleu_equals_tfnmt_when_precisions_nonzero():
 def test_trainer_resume_bit_exact_transformer(tmp_path, monkeypatch):
     from tests.test_t2g_resume import _write_cfg, _ck
     reg = tmp_path / "reg.jsonl"
-    monkeypatch.setattr(T, "append_registry", lambda e: reg.open("a").write(json.dumps(e, default=str) + "\n"))
+    monkeypatch.setattr(T, "append_registry", lambda e: reg.open("a", encoding="utf-8").write(json.dumps(e, default=str) + "\n"))
     p = _write_cfg(tmp_path)
-    cfg = yaml.safe_load(p.read_text())
+    cfg = yaml.safe_load(p.read_text(encoding="utf-8"))
     cfg["model"] = {"arch": "transformer", "num_layers": 2, "num_heads": 4, "hidden_size": 16, "ff_size": 32,
                     "dropout": 0.2}
     cfg["train"]["lr_schedule"] = {"type": "plateau", "factor": 0.7, "patience": 1, "min_lr": 1e-4,
                                    "stop_below_min_lr": True}
-    p.write_text(yaml.safe_dump(cfg))
+    p.write_text(yaml.safe_dump(cfg), encoding="utf-8")
     T.main(["--config", str(p), "--exp-id", "full"])
     T.main(["--config", str(p), "--exp-id", "split", "--max-steps", "4"])
     T.main(["--config", str(p), "--exp-id", "split", "--resume"])

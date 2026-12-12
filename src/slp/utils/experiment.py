@@ -95,7 +95,9 @@ class StopFlag:
 
     def __init__(self) -> None:
         self.stop = False
-        for s in (signal.SIGTERM, signal.SIGUSR1):
+        for s in (signal.SIGTERM, getattr(signal, "SIGUSR1", None)):
+            if s is None:
+                continue
             try:
                 signal.signal(s, self._handler)
             except (ValueError, OSError):

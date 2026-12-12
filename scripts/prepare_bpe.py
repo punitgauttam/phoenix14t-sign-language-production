@@ -82,7 +82,7 @@ def main() -> None:
     shutil.copy(src / "phoenix2014T.vocab.gloss", out / "phoenix2014T.vocab.gloss")
     toks = sorted({t for l in (out / "phoenix2014T.train.de").read_text(encoding="utf-8").splitlines() for t in l.split()})
     (out / "phoenix2014T.vocab.de").write_text("\n".join(["<unk>", "<s>", "</s>"] + toks) + "\n", encoding="utf-8")
-    (out / "bpe_merges.json").write_text(json.dumps([list(m) for m in merges]))
+    (out / "bpe_merges.json").write_text(json.dumps([list(m) for m in merges]), encoding="utf-8")
     dev = (out / "phoenix2014T.dev.de").read_text(encoding="utf-8").split()
     print(json.dumps({"merges": len(merges), "src_vocab": len(toks) + 3,
                       "dev_unk_rate": sum(t not in set(toks) for t in dev) / len(dev)}))

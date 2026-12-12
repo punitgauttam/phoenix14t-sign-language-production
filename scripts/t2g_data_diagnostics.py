@@ -99,7 +99,7 @@ def main():
     from slp_bleu import bleu4  # noqa: E402  (local helper below)
     R["train_complex_vs_simple_bleu4"] = bleu4(b_, a_)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps(R, indent=1, ensure_ascii=False))
+    Path(a.out).write_text(json.dumps(R, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(R, indent=1, ensure_ascii=False))
 
 

@@ -52,7 +52,7 @@
 - Figure-2 encoder/generator and DCGAN discriminator.
 - 36 tests passing. The first normalisation test failed because of a fixture bug: limb lengths were not scaled with shoulder width, so the test was wrong, not the code.
 
-**01:11 Approval.** The user approved the full GPU budget (about 50–60 slice-hours) after seeing the estimate.
+**01:11 Approval.** The full GPU budget (about 50–60 slice-hours) was approved after review of the estimate.
 
 **01:12** Submitted **job 19480: T2G-B0-paper-s285** (Text2Gloss baseline, paper config).
 
@@ -61,7 +61,7 @@
 - NSLT `train.gloss` is identical (7096/7096 lines) to the official **complex** train annotation; dev/test follow the simple protocol. Built `official_gloss/` (simple train, 1,085 types). See DATASET.md.
 - Submitted **job 19482: T2G-B1** (official train gloss; single factor vs B0).
 
-**01:40–02:10 External intervention.** B1 job 19482 was found user-held and the pose processes SIGSTOPped. I asked; the user chose "Resume both", so I ran `scontrol release 19482` and SIGCONT.
+**01:40–02:10 External intervention.** B1 job 19482 was held and the pose processes were SIGSTOPped. After confirmation to resume both processes, `scontrol release 19482` and SIGCONT were run.
 
 **Overlap strategy.** Under QoS `course` only one GPU is allowed per user. Batch-1 Text2Gloss is launch-bound, so OpenPose extraction runs as an overlapped step inside B0's allocation (`srun --jobid=19480 --overlap`). Cost: B0 goes from 0.094 to about 0.18 s/step; pose runs at about 72 fps. Dev pose is done; test and train are in progress, resumable per shard.
 
@@ -80,7 +80,7 @@
   - T2G-I1b-official-lr1e-4-s285 (B1 + lr 1e-4).
 - Each is a single factor vs its parent, selected on dev only. Estimated 14–20 slice-hours, replacing B1 plus the separately planned improvement slot, so the total stays within the approved budget.
 
-**02:50 Mistake.** Started a second train-extraction step (19480.22) without noticing that the original `dev test train` loop had already reached train. Found it at 03:10, by which time both trees were SIGSTOPped by the user. Killing the duplicate (PIDs 3510266, 3510290, 3510291) was blocked by the tool's permission check and is waiting on the user. Lesson: check `ps` inside the allocation before starting any step.
+**02:50 Mistake.** A second train-extraction step (19480.22) started without noticing that the original `dev test train` loop had already reached train. It was found at 03:10, by which time both trees were SIGSTOPped. Killing the duplicate (PIDs 3510266, 3510290, 3510291) was blocked by the tool's permission check; follow-up approval was pending at that time. Check `ps` inside the allocation before starting any step.
 
 **03:00–03:25 Deadline re-plan (user instruction).**
 - Priorities: protect B0; finish Text2Gloss; build the train LUT; a real Text→Gloss→Pose demo; GAN reported as future work (no new GAN training). B1/I1 are optional.
@@ -135,7 +135,7 @@ New tests/test_t2g_resume.py (bit-exact resume). 44 tests pass.
 - 15:24: cancelled the *pending* requeued entry and packed B1 (same exp-id, resume) together with S2 do0.3 / do0.5 / ls0.1 into **19685** (course).
 - The 24 h request hit **AssocGrpWallLimit**: the msai-ai-dl user budget is 1800 min, of which 682 were used. Reduced to 6 h. Also reduced to 4 CPUs / 32G so it fits a node.
 
-**15:29** A **concurrent actor** (another session or the user) edited `scripts/build_lut.py` (added `--train-gloss-source` and ID checks; the functions I import are unchanged). It also submitted **19687 t2g-post** (`afterok:19676,19685`), which selects among the six B0/B1/R1 runs and decodes *test*. I did not touch it, and flagged it in next_steps.md. I will not cancel 19685, because 19687 depends on it.
+**15:29** A **concurrent actor** edited `scripts/build_lut.py` (added `--train-gloss-source` and ID checks; the imported functions were unchanged). It also submitted **19687 t2g-post** (`afterok:19676,19685`), which selects among the six B0/B1/R1 runs and decodes *test*. Job 19685 remained active because 19687 depends on it; the change was recorded in `next_steps.md`.
 
 **15:50 R1-simple-lr5e-4 finished:** best dev BLEU-4 **13.80** at epoch 17 (B0 5.97), early-stopped at epoch 27, train ppl 1.4. Clear overfitting after epoch 17.
 - R1-complex-lr5e-4: 9.29. So the annotation factor costs −4.5 at a fixed optimiser.
@@ -158,7 +158,7 @@ New tests/test_t2g_resume.py (bit-exact resume). 44 tests pass.
 - Caveat: B1 was selected on partial (epoch-15) metrics, shown as complete=False in selection.json. Re-check once B1 finishes. Dev→test drop: 14.47 → 11.91.
 
 **2026-12-04 Streamlit SEM-1 demo.** Added a Streamlit interface around the existing `build`/`build_model`, `Vocab`, project `tokenize`, and TF-style `beam_search` pipeline. The input is German, not English; the UI rejects inputs above the model's 50-token source limit rather than inheriting the training-only truncation. It defaults to the SEM-1 best-dev checkpoint and auto-selects CPU when CUDA is unavailable. The checkpoint, experiment outputs and evaluation pipeline were not changed.
-- Added browser-native microphone recognition with `de-DE` locale and browser-native speech synthesis for the natural-language input only. Gloss text is never passed to the speech component. UI disclosure notes that browser recognition may use the browser vendor's service; the app does not store or upload audio itself. No browser was installed, so actual microphone/voice playback could not be exercised in this session.
+- Added browser-native microphone recognition with `de-DE` locale and browser-native speech synthesis for the natural-language input only. Gloss text is never passed to the speech component. UI disclosure notes that browser recognition may use the browser vendor's service; the app does not store or upload audio itself. The environment had no browser, so actual microphone/voice playback could not be exercised.
 - Initial checkpoint discovery incorrectly preferred the shell's generic `SCRATCH` value, which points outside the project. Corrected the resolver to use the existing `SLP_SCRATCH`/`SCRATCH_ROOT` convention; SEM-1 then loaded successfully from its recorded checkpoint.
 - The first TTS isolation unit test was too broad because it rejected the word “gloss” in a harmless microphone status message. Narrowed it to assert that the speech-synthesis API has exactly one utterance source and it is the input-text variable.
 - Verified CPU inference on two German examples with the actual SEM-1 checkpoint: “morgen wird es sonnig .” → `MORGEN MEISTENS SONNE`; “am nachmittag regnet es in der region .” → `NACH MITTAG DANN REGEN`. The UI examples were then checked against the source vocabulary; one was adjusted to avoid an out-of-vocabulary token. Empty and 51-token inputs were rejected; the overlength input remained untruncated.

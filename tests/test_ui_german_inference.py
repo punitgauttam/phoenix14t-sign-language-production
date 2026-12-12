@@ -72,8 +72,8 @@ def test_overlength_german_input_is_rejected_before_inference(runtime, monkeypat
 
 def test_streamlit_app_uses_direct_german_inference_and_displays_two_fields():
     root = Path(__file__).parents[1]
-    app = (root / "app.py").read_text()
-    requirements = (root / "requirements-ui.txt").read_text().lower()
+    app = (root / "app.py").read_text(encoding="utf-8")
+    requirements = (root / "requirements-ui.txt").read_text(encoding="utf-8").lower()
 
     assert 'page_title="PHOENIX14T German Text-to-Gloss"' in app
     assert "<h1>PHOENIX14T German Text-to-Gloss</h1>" in app
@@ -89,7 +89,7 @@ def test_streamlit_app_uses_direct_german_inference_and_displays_two_fields():
 
 
 def test_streamlit_app_reports_inference_failures():
-    app = (Path(__file__).parents[1] / "app.py").read_text()
+    app = (Path(__file__).parents[1] / "app.py").read_text(encoding="utf-8")
     assert "except Exception:" in app
     assert "SEM-1 inference failed" in app
     assert "st.error(" in app

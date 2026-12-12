@@ -31,7 +31,7 @@ These are copied, with SHA256 sums, to `data/phoenix14t/nslt_text/`. `scripts/va
 | Zenodo API | `access_right: "restricted"`; **no public files** (`files: []`) |
 | Content (per Zenodo description) | 100 isolated DSGS signs by 16 L1 and 22 L2 adult signers; Kinect colour MP4 1920×1080 @ 30 fps; Kinect 3D pose CSV; **OpenPose JSON (2D + confidences)**; iLex XML annotations |
 | Licence (LREC anthology page) | CC BY-NC 4.0 |
-| Status | **Blocked.** An access request on Zenodo (or to Idiap/UZH) by the user is required. We did not attempt to bypass it. |
+| Status | **Blocked.** An account holder must request access from Zenodo (or Idiap/UZH). No access controls were bypassed. |
 
 Note that the Zenodo description counts 38 participants (16 + 22). The paper says 42 signers. This should be checked once access is granted.
 

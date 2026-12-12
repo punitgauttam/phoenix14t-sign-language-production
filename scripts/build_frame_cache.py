@@ -72,9 +72,9 @@ def main() -> None:
              "kp": np.stack([p[5] for p in plan]).astype(np.float32)}
     np.savez(out / "index.npz", **index)
     base = choose_base_frames(index, "train" if "train" in a.splits else a.splits[0])
-    (out / "base_frames.json").write_text(json.dumps(base, indent=1))
+    (out / "base_frames.json").write_text(json.dumps(base, indent=1), encoding="utf-8")
     (out / "meta.json").write_text(json.dumps({"n": n, "size": SIZE, "stride": a.stride, "splits": a.splits,
-                                               "dense_eval": a.dense_eval, "pose": a.pose}, indent=1))
+                                               "dense_eval": a.dense_eval, "pose": a.pose}, indent=1), encoding="utf-8")
     print("done", n, base)
 
 

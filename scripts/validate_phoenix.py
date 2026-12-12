@@ -83,7 +83,7 @@ def main() -> None:
     for s in SPLITS:
         de = Path(a.nslt, f"phoenix2014T.{s}.de").read_text(encoding="utf-8").splitlines()
         gl = Path(a.nslt, f"phoenix2014T.{s}.gloss").read_text(encoding="utf-8").splitlines()
-        names = [l.strip().rstrip("/").split("/")[-1] for l in Path(a.sign_dir, f"phoenix2014T.{s}.sign").read_text().splitlines()]
+        names = [l.strip().rstrip("/").split("/")[-1] for l in Path(a.sign_dir, f"phoenix2014T.{s}.sign").read_text(encoding="utf-8").splitlines()]
         by = {x.name: x for x in data[s]}
         cmp[s] = {"n_nslt": len(de), "n_csv": len(data[s]), "names_missing_in_csv": sum(n not in by for n in names),
                   "same_order_as_csv": names == [x.name for x in data[s]],
