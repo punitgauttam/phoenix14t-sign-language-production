@@ -8,6 +8,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.7-EE4C2C?logo=pytorch&logoColor=white)
 ![Slurm HPC](https://img.shields.io/badge/HPC-Slurm%20%2B%20Blackwell%20GPUs-555)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 This repository reproduces and extends Stoll et al., *Sign Language Production using Neural Machine Translation and Generative Adversarial Networks* (BMVC 2018), on the PHOENIX14T benchmark. The official repository contains no training code, so the full pipeline is re-implemented from the paper:
 
@@ -159,6 +160,10 @@ third_party/       upstream reference code used for semantic parity
 - **Next steps.** Run multi-seed SEM-1 training, train the full GAN once a suitable video dataset is available, and learn gloss alignment instead of uniform segmentation.
 
 See [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) and [`reports/implementation_discrepancies.md`](reports/implementation_discrepancies.md).
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE). The `third_party/` folders keep their own upstream licences; each contains its upstream `LICENSE` file.
 
 ## Author
 

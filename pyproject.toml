@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "slp"
 version = "0.1.0"
 description = "Reproduction of Stoll et al. (BMVC 2018): Sign Language Production using NMT and GANs"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
   "torch==2.7.1", "torchvision==0.22.1", "numpy", "scipy", "pyyaml", "tqdm",
